@@ -663,8 +663,40 @@ main.is-visible{ opacity:1; transition:opacity 1.2s var(--ease-soft); }
   height:3px; border-top:1px solid rgba(181,138,58,.55); border-bottom:1px solid rgba(181,138,58,.3);
 }
 .function-card--single{
-  max-width:520px;
+  max-width:680px;
   margin:26px auto 0;
+}
+.schedule-list{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  margin-top:20px;
+  padding:18px 0;
+  border-top:1px solid rgba(181,138,58,.28);
+  border-bottom:1px solid rgba(181,138,58,.28);
+}
+.schedule-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.schedule-item .event-time{ margin-top:8px; font-size:clamp(20px,4.4vw,26px); }
+.schedule-item .event-note{ margin-top:4px; font-size:13px; }
+@media (min-width:640px){
+  .schedule-list{
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+  }
+  .schedule-item{
+    flex:1 1 0;
+    padding:0 10px;
+  }
+  .schedule-item + .schedule-item{
+    border-left:1px solid rgba(181,138,58,.25);
+  }
 }
 .function-card .btn{ margin-top:auto; padding-top:13px; }
 .function-card .function-btn-wrap{ margin-top:22px; }
@@ -1359,41 +1391,34 @@ main.is-visible{ opacity:1; transition:opacity 1.2s var(--ease-soft); }
     <div class="section-inner">
       <div class="eyebrow reveal">The Celebration Begins</div>
       <h2 class="section-title reveal">Pre-Wedding Celebrations</h2>
-      <div class="event-day reveal" style="margin-top:10px;">Friday, 5 February 2027</div>
 
-      <div class="events-grid">
-        <div class="function-card reveal">
-          <div class="location-tag">Morning</div>
-          <div class="event-time" style="margin-top:12px;"><small>Engagement Function</small>9:30 AM</div>
-          <div class="venue-label">Venue</div>
-          <div class="venue-name" style="font-size:clamp(18px,3.8vw,22px);">Nandanam (Kunnath Mangat) House</div>
-          <div class="venue-place">Kootanad P.O., Kootanad,<br>Palakkad, Kerala &ndash; 679533</div>
-          <div class="function-btn-wrap">
-            <a class="btn" style="margin-top:0;" href="https://maps.google.com/?q=Nandanam+Kunnath+Mangat+House+Kootanad+Palakkad+Kerala+679533" target="_blank" rel="noopener">Google Map Location</a>
+      <div class="function-card function-card--single reveal">
+        <div class="event-day" style="margin-top:4px;">Friday, 5 February 2027</div>
+
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <div class="location-tag">Morning</div>
+            <div class="event-time"><small>Engagement Function</small>9:30 AM</div>
+          </div>
+
+          <div class="schedule-item">
+            <div class="location-tag">Evening</div>
+            <div class="event-time"><small>Dakshina Function</small>5:00 PM</div>
+          </div>
+
+          <div class="schedule-item">
+            <div class="location-tag">Night</div>
+            <div class="event-time"><small>Sangeeth Party</small>At Night</div>
+            <div class="event-note">Following Dakshina</div>
           </div>
         </div>
 
-        <div class="function-card reveal">
-          <div class="location-tag">Evening</div>
-          <div class="event-time" style="margin-top:12px;"><small>Dakshina Function</small>5:00 PM</div>
-          <div class="venue-label">Venue</div>
-          <div class="venue-name" style="font-size:clamp(18px,3.8vw,22px);">Nandanam (Kunnath Mangat) House</div>
-          <div class="venue-place">Kootanad P.O., Kootanad,<br>Palakkad, Kerala &ndash; 679533</div>
-          <div class="function-btn-wrap">
-            <a class="btn" style="margin-top:0;" href="https://maps.google.com/?q=Nandanam+Kunnath+Mangat+House+Kootanad+Palakkad+Kerala+679533" target="_blank" rel="noopener">Google Map Location</a>
-          </div>
-        </div>
+        <div class="venue-label" style="margin-top:20px;">Venue</div>
+        <div class="venue-name" style="font-size:clamp(20px,4.4vw,25px);">Nandanam (Kunnath Mangat) House</div>
+        <div class="venue-place">Kootanad P.O., Kootanad,<br>Palakkad, Kerala &ndash; 679533</div>
 
-        <div class="function-card reveal">
-          <div class="location-tag">Night</div>
-          <div class="event-time" style="margin-top:12px;"><small>Sangeeth Party</small>At Night</div>
-          <div class="event-note" style="margin-top:8px;">Following the Dakshina Function</div>
-          <div class="venue-label">Venue</div>
-          <div class="venue-name" style="font-size:clamp(18px,3.8vw,22px);">Nandanam (Kunnath Mangat) House</div>
-          <div class="venue-place">Kootanad P.O., Kootanad,<br>Palakkad, Kerala &ndash; 679533</div>
-          <div class="function-btn-wrap">
-            <a class="btn" style="margin-top:0;" href="https://maps.google.com/?q=Nandanam+Kunnath+Mangat+House+Kootanad+Palakkad+Kerala+679533" target="_blank" rel="noopener">Google Map Location</a>
-          </div>
+        <div class="function-btn-wrap">
+          <a class="btn" style="margin-top:0;" href="https://maps.app.goo.gl/ECfPDrFaxPAbRXnH9?g_st=iw" target="_blank" rel="noopener">Google Map Location</a>
         </div>
       </div>
     </div>
@@ -1511,7 +1536,7 @@ main.is-visible{ opacity:1; transition:opacity 1.2s var(--ease-soft); }
             and Late Sri. M. Keshavan Nair &amp; Late Smt. Karthyani Amma</div>
           <div class="family-divider"></div>
           <div class="rel">Sister</div>
-          <div class="siblings">Athira Unnikrishnan<br><span class="spouse">Spouse &mdash; Ajanlal Reghunathan</span></div>
+          <div class="siblings">Athira Unnikrishnan<br><span class="spouse">Spouse &mdash;</span> Ajanlal Reghunathan</div>
         </div>
       </div>
     </div>
